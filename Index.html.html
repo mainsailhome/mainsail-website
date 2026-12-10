@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mainsail Home Services</title>
+<meta name="claude:search" content="A multi-page website for Mainsail Home and Property Services, a handyman, repair and light remodeling business. Visitors browse handyman services, kitchen, bathroom and outdoor remodels, an about page and a contact page with FAQ and a quote request form. Navy header with a house-and-sailboat logo and gold call-to-action, full-width illustrated heroes, and cream content sections, like a local contractor or handyman company site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain-spoken local contractor; confident, not salesy
+   IDEA: the owner's business card blown up into a site: navy board, gold band, house-and-sail mark
+   PICTURE: illustrated rooms (kitchen, bath, deck, workshop, house) as full-bleed heroes
+   COLOUR and TYPE: navy #1b3149, gold #d4a72c, sail blue #9cc9d4, cream #fdf8ee; Barlow Condensed + Barlow, Montserrat for the wordmark
+   LAYOUT: sticky navy header, one view per page via #hash, hero then cream/sand bands, navy CTA, footer */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#101a26);--bg2:light-dark(#efe7d6,#16222f);--card:light-dark(#fffefa,#142030);--ink:light-dark(#18263a,#eef1f4);--mute:light-dark(#4f5a68,#aab6c3);--line:light-dark(#e0d7c4,#2a3a4d);--gold:#d4a72c;--gold2:light-dark(#9a7714,#d4a72c);--navy:#1b3149;--sky:#9cc9d4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,48px)}h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.sand{background:var(--bg2)}
+.lead{max-width:62ch;color:var(--mute);margin:14px 0 0}
+header{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:3px solid var(--gold);color:#fff}
+.nav{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.logo b{font:700 24px/1 Montserrat,sans-serif;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;color:var(--gold);font-weight:600;letter-spacing:.06em;margin-top:3px}
+.links{display:flex;gap:20px;margin-left:auto;align-items:center}
+.links a{text-decoration:none;font-size:15px;opacity:.92;padding:10px 0}.links a:hover,.links a.on{color:var(--gold);opacity:1}
+.pill{background:var(--gold);color:var(--navy);font:700 17px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;padding:13px 24px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.dd{position:relative}
+.ddb{background:none;border:0;color:inherit;font:inherit;font-size:15px;cursor:pointer;padding:10px 0;opacity:.92}.ddb:hover{color:var(--gold)}
+.ddm{display:none;position:absolute;top:100%;left:-18px;min-width:250px;background:#13243a;border:1px solid #2d4663;border-top:3px solid var(--gold);padding:6px 0;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.ddm a{display:block;padding:10px 18px !important}.ddm .ph{color:var(--ink);font-size:12px;margin-left:6px}
+.dd.open .ddm{display:block}
+@media(min-width:1081px){.dd:hover .ddm{display:block}}
+@media(max-width:1080px){.dd{width:100%}.ddm{position:static;box-shadow:none;border:0;border-left:2px solid var(--gold);margin:0 0 6px 4px;padding:0}}
+.photo{aspect-ratio:4/5;background:#213a56;border:2px dashed #5a7391;display:grid;place-items:center;text-align:center;color:#bccad8;padding:24px}
+.photo svg{width:96px;height:78px;display:block;margin:0 auto 12px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.split>div{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.big{font-size:clamp(40px,5.5vw,68px)}
+.center{text-align:center}.center p{margin-inline:auto}
+.vals{display:grid;gap:22px;margin-top:28px}
+.vals div{display:flex;gap:16px}.vals i{flex:none;width:44px;height:44px;border-radius:50%;background:#2d4663;color:var(--gold);display:grid;place-items:center;font-style:normal;font-weight:700}
+.vals b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.strip b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}.strip span{font-size:15px;color:#bccad8}
+.est{display:grid;gap:10px}
+.est label{display:flex;align-items:center;gap:12px;font-weight:500;background:var(--card);border:1px solid var(--line);padding:8px 12px}
+.est label span{flex:1}.est input{width:72px;min-height:44px;padding:8px}
+.result{position:sticky;top:96px;background:var(--navy);color:#fff;padding:30px}
+.result .price{color:var(--gold)}
+.links a.pill{padding:13px 24px;color:var(--navy);opacity:1}.pill:hover{background:#e4b93e}
+.menu{display:none;background:none;border:1px solid #5a6f87;color:#fff;border-radius:4px;width:46px;height:44px;font-size:20px;cursor:pointer}
+@media(max-width:1080px){.menu{display:block;margin-left:auto}.links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;align-items:flex-start;gap:0;padding:8px max(5vw,16px) 18px;border-bottom:3px solid var(--gold)}.links.open{display:flex}.links a.pill{margin-top:8px}}
+.logo .word{width:200px;height:42px}@media(max-width:400px){.logo .word{width:150px;height:32px}}
+.hero{position:relative;color:#fff;min-height:min(78vh,700px);display:flex;align-items:center;overflow:hidden;background:#1b2a3a}
+.hero.short{min-height:min(56vh,480px)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,40,.88),rgba(14,26,40,.6) 55%,rgba(14,26,40,.2)),linear-gradient(0deg,rgba(14,26,40,.7),transparent 40%)}
+.hero .in{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:72px max(5vw,16px)}
+.crumb{font-size:15px;opacity:.85;margin-bottom:20px}.crumb a{text-decoration:none}.crumb a:hover{color:var(--gold)}
+.eyebrow{display:flex;align-items:center;gap:16px;color:var(--gold);font-weight:600;font-size:18px;margin-bottom:16px}
+.eyebrow::before,.eyebrow::after{content:"";width:42px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(44px,7vw,88px);max-width:14ch}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:60ch;margin:22px 0 32px;color:#e6ebf0}
+.trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:32px;font-weight:600;color:#e6ebf0}
+.trust span::before{content:"✓  ";color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:600;font-size:18px;padding:15px 32px;border-radius:3px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;min-height:48px}
+.btn:hover{background:#e4b93e}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;margin-left:10px}
+.hero .btn.ghost{color:#fff}
+@media(max-width:480px){.btn.ghost{margin:12px 0 0}}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr);gap:24px}}
+.box{border:1px solid var(--line);background:var(--card);padding:clamp(26px,3.5vw,44px)}
+.box.no{background:var(--bg2)}
+.box h3{font-size:clamp(28px,3vw,38px);margin-bottom:20px}
+ul.ck,ul.x{list-style:none;margin:0;padding:0}
+ul.ck li,ul.x li{display:flex;gap:12px;align-items:flex-start;padding:6px 0}
+ul.ck li::before,ul.x li::before{flex:none;width:20px;text-align:center;font-weight:700}
+ul.ck li::before{content:"✓";color:var(--gold2)}ul.x li::before{content:"✕";color:var(--mute)}
+.note{color:var(--mute);font-size:15px;margin-top:20px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head p{max-width:52ch;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.tile{background:var(--card);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;text-decoration:none}
+a.tile:hover{border-color:var(--gold)}
+.tile i{display:block;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold);font:700 22px/44px "Barlow Condensed";text-align:center;font-style:normal;margin-bottom:16px}
+.tile p{margin:8px 0 0;color:var(--mute);font-size:16px}
+.tile ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.more{margin-top:auto;padding-top:16px;font-weight:600;color:var(--gold2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;margin-top:36px}
+.steps div{border-top:2px solid var(--gold);padding-top:16px}
+.steps b{font:700 44px/1 "Barlow Condensed",sans-serif;color:var(--gold2)}
+.steps p{color:var(--mute);margin:8px 0 0}
+.dark{background:var(--navy);color:#fff}.dark p{color:#d5dde6}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#2d4663}
+.facts div{background:#213a56;padding:24px}
+.facts b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff}
+.facts span{font-size:15px;color:#bccad8}
+@media(max-width:460px){.facts{grid-template-columns:minmax(0,1fr)}}
+.sig{font:700 22px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--gold2);margin-top:20px}
+.cta{text-align:center}.cta p{margin:14px auto 28px;max-width:54ch}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:36px}
+.plan{background:var(--card);border:1px solid var(--line);padding:30px;display:flex;flex-direction:column}
+.plan.best{border:2px solid var(--gold);position:relative}
+.plan.best::before{content:"Most popular";position:absolute;top:-14px;left:24px;background:var(--gold);color:var(--navy);font-weight:600;font-size:14px;padding:3px 12px;border-radius:99px}
+.price{font:700 52px/1 "Barlow Condensed",sans-serif;margin:14px 0 4px}.price small{font-size:20px;color:var(--mute)}
+.plan ul{margin:16px 0 24px}.plan .btn{margin-top:auto;text-align:center}
+.sample{display:inline-block;background:light-dark(#fff3c4,#4a3d14);color:light-dark(#3d3410,#fff3c4);padding:2px 10px;border-radius:3px;font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--card)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center;font-size:16px}
+th:first-child,td:first-child{text-align:left}
+th{font:700 19px "Barlow Condensed",sans-serif;text-transform:uppercase}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold2);font-size:24px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;color:var(--mute)}
+form{display:grid;gap:16px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Barlow,sans-serif;padding:12px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.call{font:700 clamp(36px,4.5vw,52px)/1 "Barlow Condensed",sans-serif;color:var(--gold2);text-decoration:none;white-space:nowrap}
+.mail{font-weight:600;overflow-wrap:anywhere}
+.ok{display:none;background:var(--bg2);border-left:4px solid var(--gold);padding:14px 16px}
+.ph{background:light-dark(#fff3c4,#4a3d14);padding:0 4px;border-radius:2px}
+footer{background:#13243a;color:#bccad8;font-size:15px}
+.fband{background:var(--gold);color:var(--navy);font-weight:600;padding:12px max(5vw,16px)}
+.fband .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.fband a{text-decoration:none}
+.fmain{padding:48px max(5vw,16px) 28px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+footer h4{font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;margin:0 0 10px}
+.fmain a{display:block;text-decoration:none;padding:3px 0}.fmain a:hover{color:var(--gold)}
+.copy{border-top:1px solid #24384f;margin-top:32px;padding-top:20px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.mo{background:#0f1b2b;color:#fff;padding:18px;border-radius:3px}
+.mo b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.mo span{font-size:15px;color:#c8d2dc}
+.mo i{display:block;height:8px;margin-bottom:14px;border-radius:4px;background:radial-gradient(circle,var(--a) 3px,transparent 4px) 0 0/16px 8px,radial-gradient(circle,var(--b) 3px,transparent 4px) 8px 0/16px 8px}
+.reno{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:28px;margin-top:40px}
+.rc{background:#213a56;border:1px solid #2d4663;display:flex;flex-direction:column}
+.rc svg.pic{width:100%;aspect-ratio:16/7;display:block}
+.rc .b{padding:28px;display:flex;flex-direction:column;flex:1}
+.rc .t{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.rc .t i{flex:none;width:48px;height:48px;background:#2d4663;color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:22px}
+.rc h3{color:#fff}.rc p{color:#d5dde6;margin:0 0 14px}
+.rc ul{list-style:none;padding:0;margin:0 0 20px;color:#d5dde6}.rc li{padding:4px 0}.rc li::before{content:"→  ";color:var(--gold)}
+.rc a.d{margin-top:auto;color:var(--gold);font-weight:600;text-decoration:none}.rc a.d:hover{text-decoration:underline}
+.ghostgold{display:inline-block;border:2px solid var(--gold2);color:var(--gold2);font:700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:14px 26px;text-decoration:none}
+.ghostgold:hover{background:var(--gold);color:var(--navy)}
+.pk{position:relative;border:2px solid var(--gold);overflow:hidden;color:#fff;min-height:400px;display:flex;align-items:flex-end}
+.pk>svg{position:absolute;inset:0;width:100%;height:100%}
+.pk::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,26,40,.96) 35%,rgba(14,26,40,.45))}
+.pk .b{position:relative;z-index:1;padding:32px}
+.pk .n{position:absolute;z-index:1;top:28px;left:50%;translate:-50% 0;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);background:rgba(14,26,40,.7);color:var(--gold);display:grid;place-items:center;font:700 44px/1 "Barlow Condensed",sans-serif}
+.pk h3{font-size:clamp(26px,3vw,34px)}.pk p{color:#d5dde6}
+.pk ul{margin:0;padding-left:18px;color:var(--gold);font-weight:500}
+.promo{background:var(--bg2);text-align:center;padding:36px 24px;margin-top:32px}
+.promo p{color:var(--mute);margin:8px 0 20px}
+.acc details{background:#213a56;border:1px solid #2d4663;margin-bottom:12px;padding:0 20px}
+.acc summary{color:#fff;font:700 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.acc summary::after{content:"⌄";color:var(--gold)}.acc details[open] summary::after{content:"⌃"}
+.acc details p,.acc details ul{color:#d5dde6}.acc ul{margin:0 0 16px;padding-left:18px}
+.vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:36px}
+.vcards div{background:var(--card);border:1px solid var(--line);padding:28px;text-align:center}
+.vcards i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--navy);color:var(--gold);font-style:normal;font-size:24px}
+.vcards p{color:var(--mute);margin:8px 0 0;font-size:16px}
+.locs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.locs a{border:1px solid var(--line);background:var(--card);padding:10px 16px;text-decoration:none;font-weight:600}.locs a:hover{border-color:var(--gold)}
+.mhero{background:radial-gradient(ellipse at 50% 30%,#24476b,#13243a 70%);color:#fff;text-align:center}
+.mhero h1{font-size:clamp(40px,6vw,76px);max-width:18ch;margin:0 auto}
+.mhero p.l{color:#d5dde6;max-width:56ch;margin:20px auto 28px;font-size:19px}
+.start{display:inline-flex;align-items:baseline;gap:12px;border:2px solid var(--gold);padding:14px 34px;color:var(--gold);font:700 34px/1 "Barlow Condensed",sans-serif;background:rgba(14,26,40,.5)}
+.start b{font-size:64px}.start small{font:400 18px Barlow,sans-serif;color:#d5dde6}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:900px;margin:36px auto}
+@media(max-width:640px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.perks i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:#2d4663;color:var(--gold);font-style:normal;font-size:22px}
+.perks b{font:700 17px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.gift{display:inline-block;margin-top:22px;border:1px solid #6b5a2a;background:rgba(212,167,44,.12);color:var(--gold);border-radius:99px;padding:8px 20px;font-weight:600}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px;align-items:stretch}
+.tier{background:#213a56;border:1px solid #2d4663;padding:30px 26px;display:flex;flex-direction:column;position:relative;color:#fff}
+.tier.hot{border:2px solid var(--gold)}
+.tier .tag{position:absolute;top:-14px;left:50%;translate:-50% 0;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;padding:4px 14px;border-radius:99px;white-space:nowrap}
+.tier small{display:block;color:#9fb0c2;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tier .price{color:#fff;border-bottom:1px solid #2d4663;padding-bottom:18px;margin:16px 0}.tier.hot .price{color:var(--gold)}
+.tier ul{color:#d5dde6;margin:0 0 24px}.tier .ghostgold{margin-top:auto;text-align:center;color:var(--gold);border-color:var(--gold)}
+.fine{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;color:#9fb0c2;font-size:14px;margin-top:28px}
+[data-view]{display:none}[data-view].show{display:block}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="mark"><path d="M5 25L32 5L59 25" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 15V5h6v15" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M30 16V39H18Z" fill="#d4a72c"/><path d="M33 13V39H46Z" fill="#9cc9d4"/><line x1="31.5" y1="12" x2="31.5" y2="41" stroke="#fff" stroke-width="2"/><path d="M14 42H50L46 49H18Z" fill="#fff"/></g>
+<linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a3b"/><stop offset="1" stop-color="#3a2e24"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4f2c"/><stop offset=".5" stop-color="#94633a"/><stop offset="1" stop-color="#6b4526"/></linearGradient>
+<linearGradient id="gWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d2c4"/><stop offset="1" stop-color="#8f9b86"/></linearGradient>
+<linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e3da"/><stop offset="1" stop-color="#b9b1a6"/></linearGradient>
+<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3149"/><stop offset=".6" stop-color="#b9774a"/><stop offset="1" stop-color="#e8b26a"/></linearGradient>
+<linearGradient id="gTile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3bd"/><stop offset="1" stop-color="#4f6f7a"/></linearGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#ffd58a" stop-opacity=".9"/><stop offset=".35" stop-color="#e8a94a" stop-opacity=".35"/><stop offset="1" stop-color="#e8a94a" stop-opacity="0"/></radialGradient>
+<radialGradient id="gBulb" cx=".45" cy=".4"><stop offset="0" stop-color="#fff1c9"/><stop offset=".5" stop-color="#e3a64c"/><stop offset="1" stop-color="#8a5a24"/></radialGradient>
+<g id="door"><rect width="118" height="230" rx="3" fill="url(#gWood)" stroke="#4e321b" stroke-width="3"/><rect x="104" y="90" width="5" height="50" rx="2" fill="#2a1d12"/></g>
+<g id="lamp"><line x1="0" y1="-400" x2="0" y2="0" stroke="#1d1610" stroke-width="3"/><rect x="-9" y="-6" width="18" height="16" fill="#b98a3e"/><circle cx="0" cy="58" r="52" fill="url(#gBulb)" opacity=".92"/></g>
+<g id="kitchen">
+<rect width="1600" height="900" fill="url(#gWall)"/>
+<use href="#door" x="40" y="70"/><use href="#door" x="162" y="70"/><use href="#door" x="284" y="70"/>
+<use href="#door" x="1060" y="70"/><use href="#door" x="1182" y="70"/><use href="#door" x="1304" y="70"/><use href="#door" x="1426" y="70"/>
+<g fill="url(#gWin)" stroke="#1b1713" stroke-width="10"><rect x="470" y="150" width="220" height="300"/><rect x="760" y="150" width="220" height="300"/></g>
+<g stroke="#1b1713" stroke-width="6"><line x1="580" y1="150" x2="580" y2="450"/><line x1="870" y1="150" x2="870" y2="450"/><line x1="470" y1="300" x2="690" y2="300"/><line x1="760" y1="300" x2="980" y2="300"/></g>
+<rect x="0" y="450" width="1600" height="110" fill="#d9d2c7" opacity=".55"/>
+<g transform="translate(905 445)"><rect x="-16" y="-22" width="32" height="26" fill="#cfc6b8"/><path d="M0-22C-30-60-40-70-36-90M0-22C10-70 30-80 40-86M0-22C-4-60 4-80 0-100" stroke="#4f6b3a" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+<rect x="0" y="560" width="1600" height="26" fill="url(#gTop)"/><rect x="0" y="586" width="1600" height="314" fill="#5a3b22"/>
+<g fill="url(#gWood)" stroke="#3e2815" stroke-width="3"><rect x="30" y="600" width="150" height="220"/><rect x="190" y="600" width="150" height="220"/><rect x="1240" y="600" width="150" height="220"/><rect x="1400" y="600" width="170" height="220"/></g>
+<rect x="420" y="640" width="900" height="34" fill="url(#gTop)"/><rect x="440" y="674" width="860" height="226" fill="#1b3149"/>
+<path d="M725 560V505q0-25 25-25q25 0 25 25v12" stroke="#1b1713" stroke-width="7" fill="none"/>
+<circle cx="610" cy="380" r="260" fill="url(#gGlow)"/><circle cx="1000" cy="380" r="260" fill="url(#gGlow)"/>
+<use href="#lamp" x="610" y="300"/><use href="#lamp" x="1000" y="300"/>
+</g>
+<g id="bath">
+<rect width="1600" height="900" fill="url(#gTile)"/>
+<g stroke="#3d5862" stroke-width="2" opacity=".6"><path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600"/><path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/></g>
+<rect x="760" y="120" width="380" height="300" rx="150" fill="#c7d9dc" stroke="#b98a3e" stroke-width="10"/>
+<rect x="700" y="480" width="500" height="34" fill="url(#gTop)"/><rect x="720" y="514" width="460" height="260" fill="#1b3149" stroke="#10202f" stroke-width="3"/>
+<line x1="950" y1="514" x2="950" y2="774" stroke="#10202f" stroke-width="3"/><g fill="#d4a72c"><rect x="925" y="600" width="6" height="40"/><rect x="969" y="600" width="6" height="40"/></g>
+<path d="M940 480V445q0-20 20-20h20" stroke="#b98a3e" stroke-width="8" fill="none"/>
+<path d="M60 560H620V700Q620 790 530 790H150Q60 790 60 700Z" fill="#ece7df"/><rect x="40" y="540" width="600" height="30" rx="10" fill="#f6f2ec"/>
+<circle cx="950" cy="160" r="220" fill="url(#gGlow)" opacity=".6"/>
+<rect x="0" y="790" width="1600" height="110" fill="#2a2622"/>
+</g>
+<g id="deck">
+<rect width="1600" height="900" fill="url(#gSky)"/>
+<path d="M0 560Q300 500 600 540T1200 520T1600 540V900H0Z" fill="#3b4434"/>
+<g fill="#6b4526"><rect x="300" y="200" width="22" height="440"/><rect x="900" y="200" width="22" height="440"/><rect x="1400" y="200" width="22" height="440"/></g>
+<g fill="#7a4f2c"><rect x="260" y="190" width="1200" height="22"/><rect x="260" y="230" width="1200" height="14"/></g>
+<g fill="#5a3b22"><rect x="330" y="160" width="14" height="80"/><rect x="430" y="160" width="14" height="80"/><rect x="530" y="160" width="14" height="80"/><rect x="630" y="160" width="14" height="80"/><rect x="730" y="160" width="14" height="80"/><rect x="830" y="160" width="14" height="80"/><rect x="930" y="160" width="14" height="80"/><rect x="1030" y="160" width="14" height="80"/><rect x="1130" y="160" width="14" height="80"/><rect x="1230" y="160" width="14" height="80"/><rect x="1330" y="160" width="14" height="80"/></g>
+<path d="M0 640H1600V900H0Z" fill="#8a5a33"/>
+<g stroke="#5a3b22" stroke-width="3"><path d="M0 680H1600M0 725H1600M0 775H1600M0 830H1600M0 890H1600"/></g>
+<rect x="0" y="560" width="1600" height="14" fill="#6b4526"/>
+<g stroke="#6b4526" stroke-width="8"><path d="M60 574V640M160 574V640M260 574V640M1500 574V640"/></g>
+<circle cx="1180" cy="430" r="60" fill="#ffd58a" opacity=".85"/><circle cx="1180" cy="430" r="200" fill="url(#gGlow)"/>
+</g>
+<g id="shop">
+<rect width="1600" height="900" fill="#25364a"/>
+<rect x="500" y="80" width="1050" height="520" fill="#8c6a48"/>
+<g fill="#5a4330"><circle cx="560" cy="130" r="5"/><circle cx="640" cy="130" r="5"/><circle cx="720" cy="130" r="5"/><circle cx="800" cy="130" r="5"/><circle cx="880" cy="130" r="5"/><circle cx="960" cy="130" r="5"/><circle cx="1040" cy="130" r="5"/><circle cx="1120" cy="130" r="5"/><circle cx="1200" cy="130" r="5"/><circle cx="1280" cy="130" r="5"/><circle cx="1360" cy="130" r="5"/><circle cx="1440" cy="130" r="5"/></g>
+<g transform="translate(620 170)"><rect x="-8" y="0" width="16" height="170" fill="#6b4526"/><rect x="-50" y="-10" width="100" height="40" rx="4" fill="#3a3a3a"/></g>
+<g transform="translate(800 160) rotate(20)"><rect x="-10" y="0" width="20" height="230" rx="4" fill="#9aa0a3"/><circle cx="0" cy="-10" r="30" fill="none" stroke="#9aa0a3" stroke-width="16"/></g>
+<g transform="translate(980 170)"><rect x="-12" y="60" width="24" height="140" rx="6" fill="#d4a72c"/><rect x="-6" y="0" width="12" height="70" fill="#b9bfc2"/></g>
+<g transform="translate(1180 160)"><rect x="-90" y="0" width="180" height="120" rx="14" fill="#d4a72c"/><rect x="-30" y="110" width="60" height="140" rx="10" fill="#2b2b2b"/><circle cx="90" cy="60" r="16" fill="#6b6b6b"/></g>
+<g transform="translate(1400 170)"><path d="M-20 0h40l10 240h-60z" fill="#6b4526"/><rect x="-60" y="-10" width="120" height="30" fill="#2f2f2f"/></g>
+<rect x="0" y="600" width="1600" height="40" fill="#a67c52"/><rect x="0" y="640" width="1600" height="260" fill="#1b2633"/>
+<circle cx="1000" cy="200" r="380" fill="url(#gGlow)" opacity=".45"/>
+</g>
+<g id="house">
+<rect width="1600" height="900" fill="url(#gSky)"/>
+<path d="M0 700Q400 660 800 690T1600 680V900H0Z" fill="#33402f"/>
+<path d="M620 380L1060 140L1500 380Z" fill="#1b2a3a"/><rect x="1300" y="190" width="50" height="110" fill="#1b2a3a"/>
+<rect x="680" y="380" width="760" height="330" fill="#e8e2d6"/>
+<g fill="#ffd58a"><rect x="740" y="440" width="140" height="120"/><rect x="1240" y="440" width="140" height="120"/></g>
+<g stroke="#1b3149" stroke-width="6"><path d="M810 440V560M740 500H880M1310 440V560M1240 500H1380"/></g>
+<rect x="1000" y="480" width="120" height="230" fill="#1b3149"/><circle cx="1100" cy="600" r="6" fill="#d4a72c"/>
+<circle cx="1060" cy="520" r="300" fill="url(#gGlow)" opacity=".5"/>
+<g fill="#26301f"><circle cx="520" cy="620" r="90"/><circle cx="440" cy="660" r="70"/><circle cx="1520" cy="640" r="80"/></g>
+<rect x="0" y="780" width="1600" height="120" fill="#20261c"/>
+</g>
+<g id="lit">
+<rect width="1600" height="900" fill="#0f1b2b"/>
+<circle cx="1380" cy="140" r="46" fill="#e8e2d6" opacity=".85"/>
+<path d="M0 700Q400 660 800 690T1600 680V900H0Z" fill="#1c2a1c"/>
+<path d="M560 400L900 180L1240 400Z" fill="#1d2633"/><path d="M1100 420L1330 300L1560 420Z" fill="#1d2633"/>
+<rect x="1150" y="200" width="46" height="110" fill="#1d2633"/>
+<rect x="610" y="400" width="580" height="310" fill="#3a3f47"/><rect x="1130" y="420" width="400" height="290" fill="#353a42"/>
+<g fill="#ffd58a"><rect x="660" y="450" width="120" height="110"/><rect x="1010" y="450" width="120" height="110"/><rect x="1270" y="470" width="110" height="100"/></g>
+<rect x="840" y="500" width="110" height="210" fill="#1b3149"/>
+<g fill="none" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 30">
+<path d="M560 400L900 180L1240 400" stroke="#d4a72c"/><path d="M575 400L900 190L1225 400" stroke="#9cc9d4" stroke-dashoffset="15"/>
+<path d="M1100 420L1330 300L1560 420" stroke="#d4a72c"/><path d="M1113 420L1330 310L1547 420" stroke="#9cc9d4" stroke-dashoffset="15"/>
+</g>
+<g fill="#26301f"><circle cx="470" cy="640" r="90"/><circle cx="390" cy="680" r="70"/></g>
+<rect x="0" y="780" width="1600" height="120" fill="#141c14"/>
+</g>
+<g id="shelves">
+<rect width="1600" height="900" fill="#e8e2d6"/>
+<rect x="300" y="80" width="1000" height="700" fill="url(#gWood)" stroke="#4e321b" stroke-width="8"/>
+<g fill="#5a3b22"><rect x="300" y="250" width="1000" height="16"/><rect x="300" y="420" width="1000" height="16"/><rect x="300" y="590" width="1000" height="16"/><rect x="792" y="80" width="16" height="700"/></g>
+<g fill="#1b3149"><rect x="340" y="150" width="30" height="100"/><rect x="375" y="165" width="26" height="85"/><rect x="406" y="140" width="34" height="110"/></g>
+<g fill="#d4a72c"><rect x="860" y="170" width="28" height="80"/><rect x="892" y="155" width="32" height="95"/></g>
+<circle cx="560" cy="380" r="36" fill="#9cc9d4"/><rect x="1000" y="345" width="120" height="75" fill="#f6f2ec"/>
+<g fill="#9cc9d4"><rect x="350" y="520" width="34" height="70"/><rect x="390" y="510" width="30" height="80"/></g>
+<rect x="300" y="606" width="1000" height="174" fill="#1b3149"/><line x1="800" y1="606" x2="800" y2="780" stroke="#10202f" stroke-width="4"/>
+<rect x="0" y="780" width="1600" height="120" fill="#a67c52"/>
+</g>
+<g id="laundry">
+<rect width="1600" height="900" fill="#cfe0e4"/>
+<rect x="200" y="120" width="1200" height="160" fill="#1b3149"/><line x1="800" y1="120" x2="800" y2="280" stroke="#10202f" stroke-width="4"/>
+<rect x="200" y="420" width="1200" height="30" fill="url(#gTop)"/>
+<g fill="#f6f2ec" stroke="#b9b1a6" stroke-width="4"><rect x="300" y="450" width="360" height="360" rx="14"/><rect x="760" y="450" width="360" height="360" rx="14"/></g>
+<g fill="#9cc9d4" stroke="#6f8f99" stroke-width="10"><circle cx="480" cy="650" r="110"/><circle cx="940" cy="650" r="110"/></g>
+<g fill="#d4a72c"><circle cx="340" cy="490" r="12"/><circle cx="800" cy="490" r="12"/></g>
+<rect x="1200" y="450" width="200" height="360" fill="url(#gWood)" stroke="#4e321b" stroke-width="3"/>
+<rect x="0" y="810" width="1600" height="90" fill="#a67c52"/>
+</g>
+<g id="floor">
+<rect width="1600" height="900" fill="#e8e2d6"/>
+<rect x="0" y="0" width="1600" height="300" fill="#d8d0c2"/><rect x="0" y="290" width="1600" height="16" fill="#f6f2ec"/>
+<path d="M0 306H1600V900H0Z" fill="#a8763f"/>
+<g stroke="#7a4f2c" stroke-width="4"><path d="M0 390H1600M0 480H1600M0 575H1600M0 680H1600M0 790H1600"/>
+<path d="M300 306V390M900 306V390M600 390V480M1300 390V480M200 480V575M1000 480V575M700 575V680M1400 575V680M400 680V790M1100 680V790M250 790V900M900 790V900"/></g>
+<g fill="#c99a5b" opacity=".4"><rect x="300" y="306" width="600" height="84"/><rect x="200" y="480" width="800" height="95"/><rect x="400" y="680" width="700" height="110"/></g>
+</g>
+</defs>
+</svg>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#home" aria-label="Mainsail Home and Property Services home">
+      <svg width="52" height="42" viewBox="0 0 64 52" aria-hidden="true"><use href="#mark"/></svg>
+      <svg class="word" viewBox="0 0 200 42" aria-hidden="true"><text x="0" y="24" textLength="200" lengthAdjust="spacingAndGlyphs" font-family="Montserrat,sans-serif" font-weight="700" font-size="27" fill="#fff">MAINSAIL</text><text x="0" y="39" textLength="200" lengthAdjust="spacingAndGlyphs" font-family="Barlow,sans-serif" font-weight="600" font-size="11" fill="#d4a72c">HOME &amp; PROPERTY SERVICES</text></svg>
+    </a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    <div class="links" id="links">
+      <div class="dd"><button class="ddb" type="button" aria-expanded="false">Locations ▾</button><div class="ddm">
+        <a href="#locations"><b>View all service areas</b></a>
+        <a href="#area-panama-city">Panama City</a>
+        <a href="#area-panama-city-beach">Panama City Beach</a>
+        <a href="#area-30a">30A</a>
+        <a href="#area-santa-rosa-beach">Santa Rosa Beach</a>
+        <a href="#area-miramar-beach">Miramar Beach</a>
+        <a href="#area-sandestin">Sandestin</a>
+        <a href="#area-destin">Destin</a>
+        <a href="#area-mexico-beach">Mexico Beach</a>
+        <a href="#area-port-st-joe">Port St. Joe</a>
+        <a href="#area-cape-san-blas">Cape San Blas</a>
+      </div></div>
+      <a href="#handyman-services">Handyman Services</a>
+      <a href="#remodels">Remodels</a>
+      <a href="#about">About Us</a>
+      <div class="dd"><button class="ddb" type="button" aria-expanded="false">More ▾</button><div class="ddm">
+        <a href="#water-treatment">Water Treatment</a>
+        <a href="#permanent-lighting">Permanent Lighting</a>
+        <a href="#home-report">Home Checkup Report</a>
+        <a href="#cost-estimator">Time Estimator</a>
+        <a href="#faq">FAQ</a>
+        <a href="#give-mainsail">Give Mainsail</a>
+        <a href="#contact">Contact</a>
+      </div></div>
+      <a class="pill" href="#contact">Book Mainsail</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-view="home">
+  <section class="hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#house"/></svg>
+    <div class="in">
+      <div class="eyebrow">Remodeling · Repairs · Property care</div>
+      <h1>Home repairs and remodeling done right</h1>
+      <p>From a dripping faucet to a brand-new kitchen, Mainsail is the one call that takes care of your home or rental property. Kevin Fayard shows up on time, quotes in writing, and leaves the place cleaner than he found it.</p>
+      <a class="btn" href="#contact">Book Mainsail</a><a class="btn ghost" href="#handyman-services">Our services</a>
+      <div class="trust"><span>Locally owned</span><span>Insured</span><span>Written quotes</span><span>Clean job sites</span></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><h2>How can we help?</h2><p>Small fixes, big upgrades, or keeping it all in shape year round.</p></div>
+      <div class="grid">
+        <a class="tile" href="#handyman-services"><i>1</i><h3>Repairs and handyman</h3><p>Repairs, installs, assembly, mounting and the rest of the to-do list, booked by the half day or full day.</p><span class="more">Learn more →</span></a>
+        <a class="tile" href="#remodels"><i>2</i><h3>Remodeling</h3><p>Kitchen and bath refreshes, decks, pergolas, flooring and built-ins that make your home feel new.</p><span class="more">Learn more →</span></a>
+        <a class="tile" href="#home-report"><i>3</i><h3>Property care</h3><p>Home checkups and seasonal upkeep for homeowners, landlords and vacation rentals.</p><span class="more">Learn more →</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="band sand">
+    <div class="wrap two">
+      <div><h2>The Mainsail promise</h2><p class="lead">Every job, big or small, gets the same three commitments.</p></div>
+      <div class="steps" style="margin-top:0;grid-template-columns:minmax(0,1fr)">
+        <div><b>1</b><h3>We show up when we say</h3><p>You get an arrival window and a heads-up text when we're on the way.</p></div>
+        <div><b>2</b><h3>We tell you before we do</h3><p>We look at the job, explain what we found, and agree on the price before work begins.</p></div>
+        <div><b>3</b><h3>We finish it right</h3><p>Work is checked with you before we leave, and the area is swept and cleared.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band dark cta"><div class="wrap"><h2>Ready to check things off?</h2><p>Call or text Kevin at <b>850-250-2925</b>, or send a quick note.</p><a class="btn" href="#contact">Get a quote</a></div></section>
+</div>
+
+<!-- HANDYMAN -->
+<div data-view="handyman-services">
+  <section class="hero short"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#shop"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / Handyman Services</div><div class="eyebrow">Repairs and handyman</div><h1>One call for the whole list</h1><p>Book Kevin for a half day or a full day and knock out as many jobs as fit. No job is too small.</p><a class="btn" href="#contact">Book Mainsail</a></div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="center"><div class="eyebrow" style="justify-content:center">Book by the day</div><h2>Service packages</h2></div>
+      <div class="two" style="margin-top:36px">
+        <div class="pk"><svg viewBox="400 60 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#shop"/></svg><div class="n">1</div><div class="b"><h3>Full-day package</h3><p>A whole day set aside for your home. Bring the full list, from repairs and installs to upgrades and finishing touches.</p><ul><li>Up to 8 hours on site</li><li>Bigger lists or one larger project</li><li>Best value per hour</li></ul></div></div>
+        <div class="pk"><svg viewBox="0 100 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bath"/></svg><div class="n">½</div><div class="b"><h3>Half-day package</h3><p>Great for a short list or one focused job. Quick, clean and done before lunch or after.</p><ul><li>Up to 4 hours on site</li><li>Ideal for a few small jobs</li><li>Materials picked up on request</li></ul></div></div>
+      </div>
+      <div class="promo"><h3 style="font-size:32px">Want a full picture of your home?</h3><p>Book a home checkup and get a written, prioritized list of what needs attention.</p><a class="btn" href="#home-report">See the home checkup</a></div>
+      <p class="note center">Not sure how much time you need? Try the <a href="#cost-estimator">time estimator</a>.</p>
+    </div>
+  </section>
+  <section class="split dark">
+    <div style="display:grid;place-items:center;background:#16283d"><div class="photo" style="width:100%;max-width:460px"><div><svg viewBox="0 0 64 52" aria-hidden="true"><use href="#mark"/></svg>Photo of Kevin on the job goes here</div></div></div>
+    <div><div class="eyebrow">Explore our expertise</div><h2 style="margin-bottom:24px">What we handle</h2><div class="acc"><details><summary>Small repairs and odd jobs</summary><p>The little things that pile up: sticking doors, loose cabinet hinges, dripping faucets, worn caulk and wobbly railings.</p><ul><li>Door and lock adjustments</li><li>Re-caulking tubs, sinks and windows</li><li>Cabinet door and hinge fixes</li><li>Towel bars, hooks and hardware</li></ul></details><details><summary>Routine home maintenance</summary><p>Seasonal upkeep that keeps small problems from turning into big ones.</p><ul><li>Gutter and dryer vent cleaning</li><li>Smoke and CO detector swaps</li><li>Air filter changes</li><li>Weatherstripping and door seals</li></ul></details><details><summary>Drywall repair</summary><p>Holes, cracks and dings patched and textured so you can't tell where they were.</p><ul><li>Doorknob and anchor holes</li><li>Nail pops and cracks</li><li>Water-damaged patches</li><li>Texture matching and touch-up paint</li></ul></details><details><summary>TV mounting</summary><p>Mounted level and secure, with the wires out of sight.</p><ul><li>Drywall, brick or over the fireplace</li><li>Hidden in-wall or raceway wiring</li><li>Soundbars and media shelves</li></ul></details><details><summary>Pictures, mirrors and shelves</summary><p>Hung level, at the right height, with the right anchors for the weight.</p><ul><li>Gallery walls and large mirrors</li><li>Floating and bracket shelves</li><li>Curtain rods and blinds</li></ul></details><details><summary>Furniture assembly and repair</summary><p>Flat-pack furniture built right, and old favorites fixed up.</p><ul><li>Beds, desks, dressers and cribs</li><li>Anchoring to the wall for safety</li><li>Loose joints, drawers and hardware</li></ul></details><details><summary>Rental and property turnovers</summary><p>Getting units ready between tenants or guests, fast.</p><ul><li>Patch and touch-up paint</li><li>Fixture, blind and hardware replacement</li><li>Punch lists for landlords and managers</li></ul></details></div></div>
+  </section>
+  <section class="band sand"><div class="wrap">
+    <h2 class="center">Dependable. Upfront. Done right.</h2>
+    <div class="vcards">
+      <div><i>✓</i><h3>Reliable</h3><p>We show up in the window we give you and finish what we start.</p></div>
+      <div><i>◎</i><h3>Preventive</h3><p>We point out small issues before they become expensive ones.</p></div>
+      <div><i>◷</i><h3>Your time back</h3><p>One call clears the list so your weekends stay yours.</p></div>
+      <div><i>◆</i><h3>Insured</h3><p>Locally owned and insured for your peace of mind.</p></div>
+    </div>
+  </div></section>
+  <section class="band">
+    <div class="wrap" style="max-width:900px">
+      <h2>Frequently asked</h2>
+      <details><summary>Do I need to buy the materials?</summary><p>No. Tell us what you want and we can pick it up, or you can supply your own if you already have it.</p></details>
+      <details><summary>What if a job takes longer than expected?</summary><p>We'll tell you as soon as we know, before going past the time you booked, so you can decide what to do.</p></details>
+      <details><summary>Do you do plumbing or electrical work?</summary><p>We handle like-for-like fixture swaps. New lines, circuits or anything that needs a permit goes to a licensed partner, and we can coordinate it for you.</p></details>
+      <details><summary>Can I mix different jobs in one visit?</summary><p>Yes. That's what the packages are for. Bring a list and we'll work through it in your order.</p></details>
+      <details><summary>Do you work on vacation rentals?</summary><p>Yes. We can handle repairs and turnovers between guests and work with your property manager.</p></details>
+    </div>
+  </section>
+  <section class="band sand center"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Our locations</div><h2>Serving the Emerald Coast and Forgotten Coast</h2>
+    <div class="locs"><a href="#area-panama-city">Panama City</a><a href="#area-panama-city-beach">Panama City Beach</a><a href="#area-30a">30A</a><a href="#area-santa-rosa-beach">Santa Rosa Beach</a><a href="#area-miramar-beach">Miramar Beach</a><a href="#area-sandestin">Sandestin</a><a href="#area-destin">Destin</a><a href="#area-mexico-beach">Mexico Beach</a><a href="#area-port-st-joe">Port St. Joe</a><a href="#area-cape-san-blas">Cape San Blas</a></div>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Got a list? Let's tackle it.</h2><p>Text a few photos to 850-250-2925 and we'll tell you how much time to book.</p><a class="btn" href="#contact">Book a walkthrough</a></div></section>
+</div>
+
+<!-- REMODELS -->
+<div data-view="remodels">
+  <section class="hero short"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#kitchen"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / Remodels</div><div class="eyebrow">Remodeling</div><h1>Refresh the rooms you live in</h1><p>Light remodels that change how a room looks and works, finished in weeks, without tearing out walls or moving plumbing.</p><a class="btn" href="#contact">Request a quote</a></div>
+  </section>
+  <section class="split" style="background:var(--bg)">
+    <div style="padding:0;min-height:360px;position:relative"><svg viewBox="200 80 1200 760" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><use href="#kitchen"/></svg></div>
+    <div class="center" style="display:grid;align-content:center"><div class="eyebrow" style="justify-content:center">Our approach</div><h2>Smart renovations, done clean</h2>
+      <p class="lead">A remodel should add comfort and value to your home, not stress. Mainsail focuses on right-sized projects that update your space without dragging on for months.</p>
+      <p class="lead">Kevin manages every detail, protects your home while the work is underway, and keeps you updated from the first walkthrough to the last.</p>
+      <p style="margin-top:28px"><a class="ghostgold" href="#contact">Book a consultation</a></p></div>
+  </section>
+  <section class="band dark"><div class="wrap">
+    <div class="center"><div class="eyebrow" style="justify-content:center">Our remodeling services</div><h2>What we renovate</h2></div>
+    <div class="reno">
+        <div class="rc"><svg class="pic" viewBox="0 100 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#bath"/></svg><div class="b"><div class="t"><i>≈</i><h3>Bathroom remodeling</h3></div><p>Small and mid-size bathroom updates that refresh the finishes without moving plumbing.</p><ul><li>Full and half bath refreshes</li><li>New vanities, mirrors and lighting</li><li>Tile floors and tub or shower surrounds</li><li>Toilets, faucets and fixtures</li><li>Trim, hardware and accessories</li></ul><a class="d" href="#bathroom-remodel">View bathroom remodeling details →</a></div></div>
+        <div class="rc"><svg class="pic" viewBox="0 60 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kitchen"/></svg><div class="b"><div class="t"><i>⌂</i><h3>Kitchen remodeling</h3></div><p>Light kitchen remodels: new surfaces and storage in the layout you already have.</p><ul><li>Cabinet installation</li><li>Countertop replacement</li><li>Tile backsplash</li><li>Cabinet hardware updates</li><li>Trim and finish carpentry</li></ul><a class="d" href="#kitchen-remodel">View kitchen remodeling details →</a></div></div>
+        <div class="rc"><svg class="pic" viewBox="0 480 1600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#deck"/></svg><div class="b"><div class="t"><i>⚒</i><h3>Deck building and repair</h3></div><p>New decks, board and railing replacement, and repairs that make an old deck safe and good-looking again.</p><ul><li>New wood and composite decks</li><li>Board and joist replacement</li><li>Railings, stairs and gates</li><li>Staining and sealing</li></ul><a class="d" href="#outdoor">View deck details →</a></div></div>
+        <div class="rc"><svg class="pic" viewBox="200 120 1300 570" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#deck"/></svg><div class="b"><div class="t"><i>☀</i><h3>Pergola installation</h3></div><p>Freestanding and attached pergolas for shade on the patio, deck or by the pool.</p><ul><li>Freestanding and attached pergolas</li><li>Kit assembly or custom builds</li><li>Stain and finish</li><li>Add-on shade and lighting</li></ul><a class="d" href="#outdoor">View pergola details →</a></div></div>
+        <div class="rc"><svg class="pic" viewBox="0 60 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#shelves"/></svg><div class="b"><div class="t"><i>▤</i><h3>Custom built-ins</h3></div><p>Shelving and storage built to fit your space and finished to match your trim.</p><ul><li>Bookshelves and media walls</li><li>Window seats and benches</li><li>Mudroom lockers</li><li>Closet systems</li></ul><a class="d" href="#contact">Get a built-in quote →</a></div></div>
+        <div class="rc"><svg class="pic" viewBox="0 100 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#laundry"/></svg><div class="b"><div class="t"><i>◎</i><h3>Laundry room remodeling</h3></div><p>Turn a cramped laundry space into one that's organized and easy to use.</p><ul><li>Cabinets and shelving</li><li>Folding counters</li><li>Hanging rods and storage</li><li>Flooring and trim</li></ul><a class="d" href="#contact">Get a laundry room quote →</a></div></div>
+        <div class="rc"><svg class="pic" viewBox="0 200 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#floor"/></svg><div class="b"><div class="t"><i>▦</i><h3>Flooring and tile</h3></div><p>Floors installed level and clean, with trim and transitions done right.</p><ul><li>Luxury vinyl plank</li><li>Tile floors</li><li>Baseboard and quarter round</li><li>Thresholds and transitions</li></ul><a class="d" href="#contact">Get a flooring quote →</a></div></div>
+    </div>
+    <p class="note" style="color:#9fb0c2;text-align:center">Illustrations shown. Photos of Mainsail projects coming soon.</p>
+  </div></section>
+  <section class="band sand">
+    <div class="wrap">
+      <h2>How a remodel works</h2>
+      <div class="steps">
+        <div><b>1</b><h3>Walkthrough</h3><p>We visit, listen to what you want, and measure the space.</p></div>
+        <div><b>2</b><h3>Written estimate</h3><p>A clear scope and price, with material options to choose from.</p></div>
+        <div><b>3</b><h3>The work</h3><p>Scheduled start date, protected floors, and daily clean-up.</p></div>
+        <div><b>4</b><h3>Final walkthrough</h3><p>We go over every detail with you before we call it done.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band"><div class="wrap two"><h2>Light remodels, done well</h2><p class="lead" style="margin:0">We focus on cosmetic and finish work. If a project needs new plumbing lines, electrical circuits or HVAC changes, we'll bring in a licensed partner and coordinate it so you still have one point of contact.</p></div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Let's plan your project</h2><p>Book a free walkthrough and get a written estimate.</p><a class="btn" href="#contact">Request a quote</a></div></section>
+</div>
+
+<!-- KITCHEN -->
+<div data-view="kitchen-remodel">
+  <section class="hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#kitchen"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / <a href="#remodels">Remodels</a></div><div class="eyebrow">Kitchen remodeling</div><h1>Kitchen remodeling services</h1><p>Mainsail handles light kitchen remodels: new cabinets, countertops, backsplash and hardware, all in the layout you already have. Because we don't move plumbing or rewire, your kitchen is back in use in weeks instead of months.</p><a class="btn" href="#contact">Book Mainsail</a></div>
+  </section>
+  <section class="band"><div class="wrap two">
+    <div class="box"><h3>What's included</h3><ul class="ck"><li>Cabinet installation and replacement</li><li>New countertops</li><li>Tile backsplash</li><li>Updated cabinet hardware and pulls</li><li>Tile and luxury vinyl plank flooring</li><li>Trim, crown molding and finish carpentry</li><li>Pantry shelving and storage upgrades</li></ul></div>
+    <div class="box no"><h3>What's not included</h3><ul class="x"><li>Relocating or adding plumbing lines</li><li>New electrical circuits or wiring</li><li>HVAC or range hood ductwork</li><li>Moving or removing walls</li><li>Structural changes to the layout</li></ul><p class="note">Need one of these? We'll bring in a licensed partner and coordinate the job.</p></div>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>See your new kitchen sooner</h2><p>Book a free walkthrough and get a written estimate.</p><a class="btn" href="#contact">Book Mainsail</a></div></section>
+</div>
+
+<!-- BATH -->
+<div data-view="bathroom-remodel">
+  <section class="hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#bath"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / <a href="#remodels">Remodels</a></div><div class="eyebrow">Bathroom remodeling</div><h1>Bathroom remodeling services</h1><p>Update a dated bathroom with a new vanity, tile, fixtures and lighting, keeping the plumbing where it is so the job stays fast and on budget.</p><a class="btn" href="#contact">Book Mainsail</a></div>
+  </section>
+  <section class="band"><div class="wrap two">
+    <div class="box"><h3>What's included</h3><ul class="ck"><li>Vanity and countertop replacement</li><li>Faucet, toilet and shower fixture swaps</li><li>Tile floors and tub or shower surrounds</li><li>Mirrors, medicine cabinets and lighting swaps</li><li>Towel bars, grab bars and accessories</li><li>Caulk, grout refresh and trim</li></ul></div>
+    <div class="box no"><h3>What's not included</h3><ul class="x"><li>Moving the toilet, tub or shower drain</li><li>New electrical circuits or outlets</li><li>Exhaust fan ductwork to the outside</li><li>Moving walls or enlarging the room</li></ul><p class="note">Need one of these? We'll bring in a licensed partner and coordinate the job.</p></div>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Start your bathroom refresh</h2><p>Book a free walkthrough and get a written estimate.</p><a class="btn" href="#contact">Book Mainsail</a></div></section>
+</div>
+
+<!-- OUTDOOR -->
+<div data-view="outdoor">
+  <section class="hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#deck"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / <a href="#remodels">Remodels</a></div><div class="eyebrow">Decks and pergolas</div><h1>Deck and pergola services</h1><p>Build a new deck, bring a tired one back to life, or add a pergola for shade. Outdoor space you'll actually use, built to stand up to the weather.</p><a class="btn" href="#contact">Book Mainsail</a></div>
+  </section>
+  <section class="band"><div class="wrap two">
+    <div class="box"><h3>What's included</h3><ul class="ck"><li>New ground-level and raised decks</li><li>Board and joist replacement</li><li>Railings, stairs and gates</li><li>Pergola and shade structure installation</li><li>Pressure washing, staining and sealing</li></ul></div>
+    <div class="box no"><h3>What's not included</h3><ul class="x"><li>Concrete patios and driveways</li><li>Outdoor electrical circuits</li><li>Roofed porches and enclosures</li><li>Pools and pool decking</li></ul><p class="note">Permits, where your city requires them, are covered in the estimate.</p></div>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Get outside more</h2><p>Book a free walkthrough and get a written estimate.</p><a class="btn" href="#contact">Book Mainsail</a></div></section>
+</div>
+
+<!-- WATER -->
+<div data-view="water-treatment">
+  <section class="hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#bath"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / Water Treatment</div><div class="eyebrow">Water treatment</div><h1>Better water for your whole home</h1><p>Hard water, odd taste, rust stains or worries about PFAS? Kevin Fayard is an authorized RainSoft sales representative and can set you up with a free in-home water test and a system matched to what's actually in your water.</p><a class="btn" href="#contact">Get a free water test</a><a class="btn ghost" href="#water-products">See the systems</a>
+      <div class="trust"><span>Free in-home water test</span><span>No-pressure recommendations</span><span>Financing available</span></div></div>
+  </section>
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Why treat your water?</h2><p>What RainSoft owners notice most once a system is in.</p></div>
+    <div class="grid">
+      <div class="tile"><h3>Better taste</h3><p>Cleaner-tasting water from the tap, and better coffee, ice and cooking.</p></div>
+      <div class="tile"><h3>Softer laundry</h3><p>Clothes and towels come out brighter and softer without hard-water minerals.</p></div>
+      <div class="tile"><h3>Less soap, longer-lasting appliances</h3><p>Soft water cuts down on scale in water heaters, dishwashers and fixtures, and you use less detergent.</p></div>
+      <div class="tile"><h3>Fewer stains and spots</h3><p>Say goodbye to rust rings, crusty shower heads and spotted glasses.</p></div>
+      <div class="tile"><h3>Peace of mind</h3><p>RainSoft systems are independently tested, and many carry NSF/ANSI certifications for specific contaminants.</p></div>
+      <div class="tile"><h3>Backed by RainSoft</h3><p>RainSoft has been in water treatment since 1953. Warranty coverage comes from RainSoft and varies by product.</p></div>
+    </div>
+  </div></section>
+  <section class="band sand" id="water-products"><div class="wrap">
+    <div class="head"><h2>RainSoft systems</h2><p>Your water test decides which of these, if any, you need.</p></div>
+    <div class="grid">
+      <div class="tile"><h3>Water conditioning</h3><p>Whole-home softeners for hard water and scale.</p><ul><li>EC5</li><li>EC5-CAB</li><li>TC-M Series</li></ul></div>
+      <div class="tile"><h3>Drinking water</h3><p>Under-sink reverse osmosis systems for the kitchen tap.</p><ul><li>Ultrefiner Elite</li><li>Hydrefiner II</li></ul></div>
+      <div class="tile"><h3>Problem-solving filters</h3><p>For iron, sulfur smell, bacteria, chlorine or acidic water.</p><ul><li>Whole-house carbon filter</li><li>EC4 OxyTech</li><li>RCUV UV disinfection</li><li>Acid neutralizer</li></ul></div>
+      <div class="tile"><h3>PFAS protection</h3><p>Filtration aimed at "forever chemicals."</p><ul><li>FloPlus Protect 20BB</li></ul></div>
+      <div class="tile"><h3>Air and laundry</h3><p>Beyond water, for cleaner air and laundry.</p><ul><li>AirMaster Ultra air purifier</li><li>CleanStart laundry system</li></ul></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Free water test</h3><p>Call or text Kevin. Your water is tested right at your home, free and with no obligation.</p></div>
+      <div><b>2</b><h3>Your recommendation</h3><p>Go over the results together and get the system that fits your water and household, with no upselling.</p></div>
+      <div><b>3</b><h3>Easy payments</h3><p>Pay up front or choose a monthly financing plan, then a pro installs it in your home.</p></div>
+    </div>
+  </div></section>
+  <section class="band sand"><div class="wrap two">
+    <div class="box"><h3>What Kevin handles</h3><ul class="ck"><li>Setting up your free in-home water test</li><li>Walking you through your results</li><li>Comparing systems and pricing for your home</li><li>Financing options</li><li>Being your local point of contact</li></ul></div>
+    <div class="box no"><h3>Good to know</h3><ul class="x"><li>Systems are installed and serviced by the authorized RainSoft dealer, not by Mainsail</li><li>Warranties come from RainSoft and vary by product</li><li>Well pump and water line repairs are not part of this service</li></ul><p class="note">RainSoft and product names are trademarks of their owner. Mainsail Home &amp; Property Services is independently owned.</p></div>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Curious what's in your water?</h2><p>Call or text Kevin at <b>850-250-2925</b> to book a free test.</p><a class="btn" href="#contact">Get a free water test</a></div></section>
+</div>
+
+<!-- LIGHT -->
+<div data-view="permanent-lighting">
+  <section class="hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#lit"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / Permanent Lighting</div><div class="eyebrow">Permanent lighting</div><h1>Never climb a ladder for holiday lights again</h1><p>Color-changing LED lights mounted along your roofline that blend in by day and light up at night. Mainsail is an authorized Oelo dealer: install them once and change colors from your phone for every holiday, game day or just a nice evening.</p><a class="btn" href="#contact">Get a free quote</a><a class="btn ghost" href="#light-options">See the options</a>
+      <div class="trust"><span>Hidden by day</span><span>App-controlled colors</span><span>Professional install</span></div></div>
+  </section>
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Why permanent lighting?</h2><p>One install that works all year, not just in December.</p></div>
+    <div class="grid">
+      <div class="tile"><h3>Invisible by day</h3><p>The track sits along your fascia and is color-matched to your trim, so you barely notice it in daylight.</p></div>
+      <div class="tile"><h3>Any color, any pattern</h3><p>Pick colors, set patterns and movement, and schedule on and off times from the Oelo app.</p></div>
+      <div class="tile"><h3>No more ladders</h3><p>No hanging, no tangled strands, no taking them down in January.</p></div>
+      <div class="tile"><h3>Every season</h3><p>Holidays, team colors, birthdays, or soft white for everyday curb appeal and security.</p></div>
+      <div class="tile"><h3>Homes and businesses</h3><p>Rooflines, patios and pergolas, plus storefronts and commercial buildings.</p></div>
+      <div class="tile"><h3>Backed by Oelo</h3><p>Warranty coverage and product specs come from Oelo. Ask Kevin for the details on your system.</p></div>
+    </div>
+  </div></section>
+  <section class="band sand" id="light-options"><div class="wrap">
+    <div class="head"><h2>Choose your look</h2><p>Kevin will help you pick the cover and mount that fit your roofline.</p></div>
+    <div class="two">
+      <div class="box"><h3>Acrylic cover</h3><p>A flush, low-profile track with the LEDs tucked behind a clear lens. Impact- and fade-resistant, for the cleanest finished look.</p></div>
+      <div class="box"><h3>Metal cover</h3><p>A slim metal channel with minimal mounting hardware. A good fit for homes with a narrow fascia, and offered in many trim colors.</p></div>
+    </div>
+    <div class="grid" style="margin-top:22px">
+      <div class="tile"><h3>Acrylic channel</h3><p>Mounts flat on the fascia, under the gutter line.</p></div>
+      <div class="tile"><h3>C bend channel</h3><p>Tucks under the eave, shining down.</p></div>
+      <div class="tile"><h3>CL bend channel</h3><p>Under-eave mount for wider soffits.</p></div>
+      <div class="tile"><h3>CLT bend channel</h3><p>Steps out from the fascia for tricky rooflines.</p></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>A look for every month</h2><p>A few ideas. You can save your own favorites in the app.</p></div>
+    <div class="months"><div class="mo" style="--a:#fff;--b:#d4a72c"><i></i><b>January</b><span>New Year's</span></div><div class="mo" style="--a:#ff4f8b;--b:#fff"><i></i><b>February</b><span>Valentine's Day</span></div><div class="mo" style="--a:#3fd46b;--b:#fff"><i></i><b>March</b><span>St. Patrick's Day</span></div><div class="mo" style="--a:#f6a5d8;--b:#9cdcf5"><i></i><b>April</b><span>Easter</span></div><div class="mo" style="--a:#e33;--b:#4a7bff"><i></i><b>May</b><span>Memorial Day</span></div><div class="mo" style="--a:#ffe2a8;--b:#ffe2a8"><i></i><b>June</b><span>Summer patio nights</span></div><div class="mo" style="--a:#e33;--b:#4a7bff"><i></i><b>July</b><span>Fourth of July</span></div><div class="mo" style="--a:#d4a72c;--b:#1e6bd6"><i></i><b>August</b><span>Back to school</span></div><div class="mo" style="--a:#ff8a1f;--b:#fff"><i></i><b>September</b><span>Football season</span></div><div class="mo" style="--a:#ff7a00;--b:#9b4dff"><i></i><b>October</b><span>Halloween</span></div><div class="mo" style="--a:#ff8a1f;--b:#c9452b"><i></i><b>November</b><span>Thanksgiving</span></div><div class="mo" style="--a:#e33;--b:#3fd46b"><i></i><b>December</b><span>Christmas</span></div></div>
+  </div></section>
+  <section class="band sand"><div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Free quote</h3><p>Kevin measures your roofline and walks you through cover colors and mounting options.</p></div>
+      <div><b>2</b><h3>Professional install</h3><p>Lights are mounted along your roofline, wired and tested before we leave.</p></div>
+      <div><b>3</b><h3>Light it up</h3><p>We set up the app on your phone and show you how to create and schedule scenes.</p></div>
+    </div>
+    <p class="note">Oelo and the Oelo app are trademarks of their owner. Mainsail Home &amp; Property Services is an independently owned authorized dealer.</p>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Light up your home this season</h2><p>Call or text Kevin at <b>850-250-2925</b> for a free quote.</p><a class="btn" href="#contact">Get a free quote</a></div></section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about">
+  <section class="split dark">
+    <div><div class="crumb"><a href="#home">Home</a> / About Us</div><div class="eyebrow">About Kevin Fayard</div><h2 class="big" style="color:var(--gold)">It started with my own houses.</h2>
+      <p>I learned this work hands-on, taking care of the small jobs on my own flip houses and rental properties.</p>
+      <p>From there I worked as a project manager for large construction companies, running subcontracted trades on turnkey renovations from start to finish.</p>
+      <p>Along the way I kept seeing the same need: homeowners and property owners who just wanted someone reliable for the repairs and small renovations that big contractors won't take on. So I started Mainsail to be that person.</p>
+      <div class="sig">Kevin Fayard, Owner</div></div>
+    <div style="display:grid;place-items:center"><div class="photo" style="width:100%;max-width:460px"><div><svg viewBox="0 0 64 52" aria-hidden="true"><use href="#mark"/></svg>Photo of Kevin (or Kevin and family) goes here</div></div></div>
+  </section>
+  <section class="band sand center"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Our mission</div>
+    <h2>Home services, the way they should be</h2>
+    <p class="lead">No runaround, no ghosting, no half-finished jobs. Mainsail is built to be the opposite: dependable, upfront and easy to work with from the first call to the final walkthrough.</p>
+  </div></section>
+  <section class="split dark">
+    <div style="display:grid;place-items:center;background:#16283d"><div class="photo" style="width:100%;max-width:460px"><div><svg viewBox="0 0 64 52" aria-hidden="true"><use href="#mark"/></svg>Photo of Kevin on a job goes here</div></div></div>
+    <div><div class="eyebrow">What drives us</div><h2>Our values</h2>
+      <div class="vals">
+        <div><i>✓</i><p style="margin:0"><b>Reliability</b>We show up when we say we will, every time.</p></div>
+        <div><i>◎</i><p style="margin:0"><b>Transparency</b>Written prices, clear updates, no surprises.</p></div>
+        <div><i>◆</i><p style="margin:0"><b>Quality work</b>Done right the first time and checked with you before we leave.</p></div>
+        <div><i>♥</i><p style="margin:0"><b>Respect for your home</b>Floors covered, mess cleaned up, your space treated like ours.</p></div>
+      </div></div>
+  </section>
+  <section class="band sand"><div class="wrap" style="max-width:860px">
+    <div class="eyebrow">The bigger picture</div><h2>Why Mainsail exists</h2>
+    <p>Everyone with a house knows the list: the door that sticks, the dated bathroom, the gutters, the rental that needs turning over by Friday. Finding someone to handle it shouldn't be the hardest part.</p>
+    <p>Mainsail brings repairs, remodeling and ongoing property care together under one roof, along with trusted extras like water treatment and permanent lighting. Whether it's a loose hinge or a kitchen refresh, every job gets the same standard: on time, clearly communicated, and done right.</p>
+    <p><b>A mainsail keeps a boat steady and moving forward. That's what we want to be for your home.</b></p>
+  </div></section>
+  <section class="band dark"><div class="wrap strip">
+    <div><b>Locally owned</b><span>Your neighbor, not a call center.</span></div>
+    <div><b>Insured</b><span>Covered for your peace of mind.</span></div>
+    <div><b>Written quotes</b><span>Know the price before work begins.</span></div>
+    <div><b>One call</b><span>Repairs, remodels and property care.</span></div>
+  </div></section>
+  <section class="band cta"><div class="wrap"><h2>Let's work together</h2><p>Call or text Kevin at <b>850-250-2925</b>.</p><a class="btn" href="#contact">Book Mainsail</a></div></section>
+</div>
+
+<!-- LOCATIONS -->
+<div data-view="locations">
+  <section class="hero short"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#house"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / Locations</div><div class="eyebrow">Service areas</div><h1>Where we work</h1><p>Mainsail serves homeowners, landlords, vacation rentals and businesses from Destin to Cape San Blas, including all of 30A, Panama City, Mexico Beach and Port St. Joe. Don't see your town? Call anyway. If we can get there, we will.</p><a class="btn" href="#contact">Check my address</a></div>
+  </section>
+  <section class="band"><div class="wrap">
+    <div class="grid">
+      <a class="tile" href="#area-panama-city"><h3>Panama City, FL</h3><p>Repairs, remodels and property care for homes and rentals across Panama City.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-panama-city-beach"><h3>Panama City Beach, FL</h3><p>Beach homes, condos and vacation rentals kept in shape between guests and seasons.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-30a"><h3>30A</h3><p>Rosemary Beach, Alys Beach, Seacrest, WaterSound, Seaside, WaterColor, Grayton Beach, Blue Mountain Beach and every community along Scenic Highway 30A.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-santa-rosa-beach"><h3>Santa Rosa Beach, FL</h3><p>Repairs, upgrades and care for homes and second homes in Santa Rosa Beach.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-miramar-beach"><h3>Miramar Beach, FL</h3><p>Handyman work, remodels and rental turnovers in Miramar Beach.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-sandestin"><h3>Sandestin, FL</h3><p>Care for homes, villas and rentals in and around Sandestin.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-destin"><h3>Destin, FL</h3><p>Repairs, remodeling and property care across Destin.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-mexico-beach"><h3>Mexico Beach, FL</h3><p>Repairs, remodels and property care for homes and rentals in Mexico Beach.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-port-st-joe"><h3>Port St. Joe, FL</h3><p>Handyman work, remodels and property care across Port St. Joe.</p><span class="more">View page →</span></a>
+      <a class="tile" href="#area-cape-san-blas"><h3>Cape San Blas, FL</h3><p>Beach houses and vacation rentals on the Cape kept ready between guests and storms.</p><span class="more">View page →</span></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- CITY TEMPLATE -->
+<div data-view="service-area">
+  <section class="hero"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#house"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / <a href="#locations">Locations</a> / <span class="cname"></span></div>
+      <h1><span class="cname"></span> <span style="color:var(--gold)">handyman and home services</span></h1><p class="cdesc" style="margin-bottom:0"></p>
+      <p>Repairs, remodeling and property care from a local, insured owner who answers the phone.</p><a class="btn" href="tel:+18502502925">850-250-2925</a><a class="btn ghost" href="#contact">Request a quote</a>
+      <div class="trust"><span>Locally owned</span><span>Insured</span><span>Written quotes</span></div></div>
+  </section>
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Services in <span class="cname"></span></h2></div>
+    <div class="grid">
+      <a class="tile" href="#handyman-services"><h3>Repairs and handyman</h3><span class="more">Learn more →</span></a>
+      <a class="tile" href="#remodels"><h3>Remodeling</h3><span class="more">Learn more →</span></a>
+      <a class="tile" href="#home-report"><h3>Property care</h3><span class="more">Learn more →</span></a>
+      <a class="tile" href="#water-treatment"><h3>Water treatment</h3><span class="more">Learn more →</span></a>
+      <a class="tile" href="#permanent-lighting"><h3>Permanent lighting</h3><span class="more">Learn more →</span></a>
+    </div>
+    <p class="note">Also serving Panama City, Panama City Beach, 30A, Santa Rosa Beach, Miramar Beach, Sandestin, Destin, Mexico Beach, Port St. Joe and Cape San Blas. <a href="#locations">See all service areas</a>.</p>
+  </div></section>
+</div>
+
+<!-- HOME REPORT -->
+<div data-view="home-report">
+  <section class="hero short"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#house"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / Home Checkup Report</div><div class="eyebrow">Home checkup report</div><h1>Know what your home needs</h1><p>Kevin walks your home top to bottom and gives you a written report with photos and a clear, prioritized to-do list.</p><a class="btn" href="#contact">Book a checkup</a></div>
+  </section>
+  <section class="band"><div class="wrap two">
+    <div><h2>What you get</h2><ul class="ck" style="margin-top:20px"><li>A walkthrough of the inside and outside of your home</li><li>Photos of anything that needs attention</li><li>Each item sorted into fix now, fix soon, or keep an eye on</li><li>A written quote for anything you want Mainsail to handle</li><li>Great before selling, after buying, or between tenants</li></ul></div>
+    <div class="box"><h3>What we check</h3><ul class="ck"><li>Doors, windows, locks and weatherstripping</li><li>Caulk and grout in kitchens and baths</li><li>Visible plumbing leaks and water heater</li><li>Smoke and CO detectors</li><li>Drywall, trim and ceilings</li><li>Gutters, fascia, decks and railings</li></ul><p class="note">This is a maintenance checkup, not a licensed home inspection.</p></div>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Book a home checkup</h2><p>Call or text Kevin at <b>850-250-2925</b> to schedule.</p><a class="btn" href="#contact">Book a checkup</a></div></section>
+</div>
+
+<!-- ESTIMATOR -->
+<div data-view="cost-estimator">
+  <section class="band sand"><div class="wrap">
+    <div class="crumb" style="opacity:.7"><a href="#home">Home</a> / Time Estimator</div>
+    <h2 class="big">How much time should I book?</h2>
+    <p class="lead">Enter how many of each job is on your list. We'll tell you whether a half day or full day fits, and you can send the list straight to Kevin.</p>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <div class="est" id="est"></div>
+    <div class="result"><h3>Your estimate</h3><div class="price" id="eh">0 hrs</div><p id="ep" style="color:#d5dde6">Add a job to get started.</p><button class="btn" type="button" id="esend">Send this list to Kevin</button><p class="note" style="color:#9fb0c2">A rough guide only. Kevin confirms the time and price before any work starts.</p></div>
+  </div></section>
+</div>
+
+<!-- FAQ -->
+<div data-view="faq">
+  <section class="band sand"><div class="wrap"><div class="crumb" style="opacity:.7"><a href="#home">Home</a> / FAQ</div><h2 class="big">Frequently asked questions</h2></div></section>
+  <section class="band"><div class="wrap" style="max-width:900px">
+    <details><summary>How soon can you come out?</summary><p>Most walkthroughs are scheduled within a few days.</p></details>
+    <details><summary>Do you charge for estimates?</summary><p>Remodel walkthroughs and written estimates are free. Handyman jobs can often be quoted from photos.</p></details>
+    <details><summary>Are you insured?</summary><p>Yes. Mainsail is locally owned and insured.</p></details>
+    <details><summary>Do you work on rental properties?</summary><p>Yes. We handle repairs, turnovers and ongoing property care for landlords and property managers.</p></details>
+    <details><summary>Do I need to buy the materials?</summary><p>No. We can pick them up, or you can supply your own.</p></details>
+    <details><summary>Do you do plumbing or electrical work?</summary><p>We handle like-for-like fixture swaps. New lines, circuits or permitted work goes to a licensed partner, and we can coordinate it for you.</p></details>
+    <details><summary>How do I pay?</summary><p>Payment is due when the job is complete. Larger remodels are split into a deposit and progress payments, spelled out in your estimate.</p></details>
+    <details><summary>What areas do you serve?</summary><p>Panama City, Panama City Beach, all of 30A (Rosemary Beach, Alys Beach, Seacrest, WaterSound, Seaside, WaterColor, Grayton Beach, Blue Mountain Beach and more), Santa Rosa Beach, Miramar Beach, Sandestin, Destin, Mexico Beach, Port St. Joe and Cape San Blas.</p></details>
+  </div></section>
+  <section class="band dark cta"><div class="wrap"><h2>Still have a question?</h2><p>Call or text Kevin at <b>850-250-2925</b>.</p><a class="btn" href="#contact">Contact us</a></div></section>
+</div>
+
+<!-- GIVE -->
+<div data-view="give-mainsail">
+  <section class="hero short"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><use href="#house"/></svg>
+    <div class="in"><div class="crumb"><a href="#home">Home</a> / Give Mainsail</div><div class="eyebrow">Give Mainsail</div><h1>Give the gift of a finished to-do list</h1><p>Perfect for new homeowners, busy parents, or anyone whose list keeps growing.</p><a class="btn" href="#contact">Ask about a gift</a></div>
+  </section>
+  <section class="band"><div class="wrap two">
+    <div class="box"><h3>Gift a visit</h3><p>Give a half day or full day of handyman time, or a dollar amount toward any job. Kevin will set it up and coordinate the visit with them.</p><a class="btn" href="#contact">Gift a visit</a></div>
+    <div class="box"><h3>Gift a home checkup</h3><p>A full walkthrough and written report for a parent, a new homeowner or a friend who never has time.</p><a class="btn" href="#home-report">See the checkup</a></div>
+  </div></section>
+  <section class="band sand cta"><div class="wrap"><h2>Refer a neighbor</h2><p>Know someone who needs a hand? Send them our way. Word of mouth is how a local business grows, and we appreciate every referral.</p><a class="btn" href="tel:+18502502925">Share 850-250-2925</a></div></section>
+</div>
+
+<!-- CONTACT -->
+<div data-view="contact">
+  <section class="band"><div class="wrap two">
+    <div>
+      <div class="crumb" style="opacity:.7"><a href="#home">Home</a> / Contact</div>
+      <h2 style="font-size:clamp(40px,6vw,64px)">Book Mainsail</h2>
+      <p>Call or text Kevin Fayard, Owner:</p>
+      <a class="call" href="tel:+18502502925">850-250-2925</a>
+      <p>Email: <a class="mail" href="mailto:kevin@mainsailhomeservices.com">kevin@mainsailhomeservices.com</a></p>
+      <p class="note">Serving Destin, Sandestin, Miramar Beach, Santa Rosa Beach, all of 30A, Panama City Beach, Panama City, Mexico Beach, Port St. Joe and Cape San Blas.<br>Monday to Saturday, 7 AM to 6 PM.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="row"><label>Name<input id="fn" required autocomplete="name"></label><label>Phone<input id="fp" type="tel" required autocomplete="tel"></label></div>
+      <div class="row"><label>Email<input id="fe" type="email" autocomplete="email"></label><label>ZIP code<input id="fz" inputmode="numeric" autocomplete="postal-code"></label></div>
+      <label>What do you need?<select id="fs"><option>Repairs and handyman</option><option>Kitchen remodel</option><option>Bathroom remodel</option><option>Deck or pergola</option><option>Water treatment (RainSoft)</option><option>Permanent lighting (Oelo)</option><option>Home checkup report</option><option>Gift a visit</option><option>Something else</option></select></label>
+      <label>Tell us about the job<textarea id="fm"></textarea></label>
+      <button class="btn" type="submit">Request my quote</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div></section>
+  <section class="band sand cta"><div class="wrap"><h2>Have a question first?</h2><p>Answers about scheduling, estimates, payment and more.</p><a class="btn" href="#faq">Read the FAQ</a></div></section>
+</div>
+</main>
+
+<footer>
+  <div class="fband"><div class="wrap"><a href="mailto:kevin@mainsailhomeservices.com">kevin@mainsailhomeservices.com</a><span>mainsailhomeservices.com</span></div></div>
+  <div class="fmain"><div class="wrap">
+    <div class="fcols">
+      <div><svg width="64" height="52" viewBox="0 0 64 52" aria-hidden="true"><use href="#mark"/></svg><h4 style="margin-top:8px">Mainsail Home &amp; Property Services</h4><span>Remodeling · Repairs · Property Care</span><br><span>Locally owned &amp; insured</span></div>
+      <div><h4>Services</h4><a href="#handyman-services">Repairs and handyman</a><a href="#remodels">Remodels</a><a href="#kitchen-remodel">Kitchen remodeling</a><a href="#bathroom-remodel">Bathroom remodeling</a><a href="#outdoor">Decks and pergolas</a><a href="#water-treatment">Water treatment</a><a href="#permanent-lighting">Permanent lighting</a></div>
+      <div><h4>Company</h4><a href="#about">About us</a><a href="#locations">Service areas</a><a href="#home-report">Home checkup report</a><a href="#cost-estimator">Time estimator</a><a href="#faq">FAQ</a><a href="#give-mainsail">Give Mainsail</a><a href="#contact">Contact</a></div>
+      <div><h4>Contact</h4><span>Kevin Fayard, Owner</span><a href="tel:+18502502925">850-250-2925</a></div>
+    </div>
+    <div class="copy">© 2026 Mainsail Home &amp; Property Services</div>
+  </div></div>
+</footer>
+
+<script>
+{
+const AREAS={"panama-city": ["Panama City", "Repairs, remodels and property care for homes and rentals across Panama City."], "panama-city-beach": ["Panama City Beach", "Beach homes, condos and vacation rentals kept in shape between guests and seasons."], "30a": ["30A", "Rosemary Beach, Alys Beach, Seacrest, WaterSound, Seaside, WaterColor, Grayton Beach, Blue Mountain Beach and every community along Scenic Highway 30A."], "santa-rosa-beach": ["Santa Rosa Beach", "Repairs, upgrades and care for homes and second homes in Santa Rosa Beach."], "miramar-beach": ["Miramar Beach", "Handyman work, remodels and rental turnovers in Miramar Beach."], "sandestin": ["Sandestin", "Care for homes, villas and rentals in and around Sandestin."], "destin": ["Destin", "Repairs, remodeling and property care across Destin."], "mexico-beach": ["Mexico Beach", "Repairs, remodels and property care for homes and rentals in Mexico Beach."], "port-st-joe": ["Port St. Joe", "Handyman work, remodels and property care across Port St. Joe."], "cape-san-blas": ["Cape San Blas", "Beach houses and vacation rentals on the Cape kept ready between guests and storms."]};
+const views=[...document.querySelectorAll('[data-view]')];
+const links=document.getElementById('links'),menu=document.getElementById('menu');
+const show=()=>{
+  let h=location.hash.slice(1);
+  const city=AREAS[h.replace(/^area-/,'')];
+  if(h.startsWith('area-')&&city){document.querySelectorAll('.cname').forEach(e=>e.textContent=city[0]);document.querySelector('.cdesc').textContent=city[1];h='service-area'}
+  else if(h==='service-area'){h='locations'}
+  const el=h&&document.getElementById(h),inner=el&&el.closest('[data-view]');
+  if(inner)h=inner.dataset.view;
+  if(!views.some(v=>v.dataset.view===h))h='home';
+  views.forEach(v=>v.classList.toggle('show',v.dataset.view===h));
+  links.querySelectorAll('a:not(.pill)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  links.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  closeDD();
+  if(inner){el.scrollIntoView()}else{window.scrollTo(0,0)}
+};
+window.addEventListener('hashchange',show);
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(o))});
+const dds=[...document.querySelectorAll('.dd')];
+function closeDD(){dds.forEach(d=>{d.classList.remove('open');d.querySelector('.ddb').setAttribute('aria-expanded','false')})}
+dds.forEach(d=>d.querySelector('.ddb').addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');closeDD();d.classList.toggle('open',o);d.querySelector('.ddb').setAttribute('aria-expanded',String(o))}));
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDD()});
+const jobs=[["TV mounting",1.5],["Ceiling fan or light fixture swap",1.5],["Faucet replacement",1.5],["Garbage disposal install",1.5],["Small drywall patch",1.5],["Re-caulk a tub or shower",1.5],["Furniture assembly (per piece)",1.5],["Hang pictures or shelves (per 5)",1],["Adjust a sticking door",0.75],["Smoke detector swaps (per 3)",0.5],["Blinds or curtain rods (per window)",0.5],["Something else (per item)",1]];
+const est=document.getElementById('est');
+est.innerHTML=jobs.map((j,i)=>'<label><span>'+j[0]+'</span><input type="number" min="0" max="20" value="0" inputmode="numeric" data-i="'+i+'" aria-label="How many: '+j[0]+'"></label>').join('');
+const eh=document.getElementById('eh'),ep=document.getElementById('ep');
+let list='';
+const calc=()=>{let t=0;const items=[];est.querySelectorAll('input').forEach(n=>{const q=Math.max(0,Math.min(20,parseInt(n.value)||0));if(q){t+=q*jobs[+n.dataset.i][1];items.push(q+' x '+jobs[+n.dataset.i][0])}});
+  t=Math.round(t*2)/2;eh.textContent=t+(t===1?' hr':' hrs');list=items.join('\n');
+  ep.textContent=!t?'Add a job to get started.':t<=4?'A half day (up to 4 hours) should cover it.':t<=8?'Book a full day (up to 8 hours).':'That is about '+Math.ceil(t/8)+' full days. Kevin can split it up or plan it as a project.';};
+est.addEventListener('input',calc);calc();
+document.getElementById('esend').addEventListener('click',()=>{document.getElementById('fm').value=list?('My list:\n'+list+'\nEstimated time: '+eh.textContent):'';document.getElementById('fs').value='Repairs and handyman';location.hash='#contact'});
+const ok=document.getElementById('ok');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+  const n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim();
+  ok.style.display='block';
+  ok.textContent=(!n||!p)?'Please add your name and phone so Kevin can reach you.':'Thanks, '+n+'. This preview can\'t send messages yet, so please call or text 850-250-2925 or email kevin@mainsailhomeservices.com about your '+document.getElementById('fs').value.toLowerCase()+' request.';
+});
+show();
+}
+</script>
+</body>
+</html>
